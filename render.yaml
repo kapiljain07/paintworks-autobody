@@ -1,0 +1,39 @@
+# Render Blueprint — Paintworks Autobody API (free tier)
+# Deploy: Render Dashboard → New → Blueprint → connect this repo
+# Or: New → Web Service → root directory = server
+
+services:
+  - type: web
+    name: paintworks-autobody-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        value: ""
+      - key: ENABLE_ADMIN
+        value: ""
+      # Comma-separated Netlify URL(s) — set AFTER first Netlify deploy, e.g.:
+      # https://paintworks-demo.netlify.app
+      - key: CLIENT_URL
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        value: "Paintworks Autobody <info.pwautobody@gmail.com>"
+      - key: MAIL_TO
+        value: info.pwautobody@gmail.com

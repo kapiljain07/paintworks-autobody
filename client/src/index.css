@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-black text-white font-body antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-wide;
+  }
+  ::selection {
+    @apply bg-brand-red text-white;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-brand-black;
+  }
+  .btn-primary {
+    @apply btn bg-brand-red hover:bg-brand-redDark text-white shadow-glow focus:ring-brand-red;
+  }
+  .btn-outline {
+    @apply btn border border-white/20 hover:border-brand-red hover:text-brand-red text-white;
+  }
+  .btn-ghost {
+    @apply btn bg-white/5 hover:bg-white/10 text-white;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .heading {
+    @apply text-3xl md:text-5xl font-bold uppercase tracking-tight;
+  }
+  .eyebrow {
+    @apply inline-block text-brand-red font-semibold tracking-[0.25em] text-xs md:text-sm uppercase mb-3;
+  }
+  .card {
+    @apply bg-brand-panel border border-white/10 rounded-xl p-6 transition-all duration-300 hover:border-brand-red/40 hover:-translate-y-1;
+  }
+  .input {
+    @apply w-full bg-brand-gray border border-white/10 rounded-md px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition;
+  }
+  .label {
+    @apply block text-sm font-medium text-white/80 mb-2;
+  }
+}
+
+/* Lightweight grid backdrop for sections */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

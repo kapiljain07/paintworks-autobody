@@ -1,0 +1,99 @@
+# =============================================================================
+# Paintworks Autobody — Nginx config (production)
+# Use on a VPS / Hostinger Cloud / any self-managed host.
+# =============================================================================
+
+# Redirect plain HTTP to HTTPS
+server {
+    listen 80;
+    listen [::]:80;
+    server_name paintworksautobody.com.au www.paintworksautobody.com.au;
+    return 301 https://$host$request_uri;
+}
+
+# Frontend (static SPA)
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name paintworksautobody.com.au www.paintworksautobody.com.au;
+
+    # TLS — use Let's Encrypt via certbot
+    ssl_certificate     /etc/letsencrypt/live/paintworksautobody.com.au/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/paintworksautobody.com.au/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_cache shared:SSL:10m;
+
+    root /var/www/paintworks/client/dist;
+    index index.html;
+
+    # --- Security headers ----------------------------------------------------
+    # `always` ensures headers are sent on error pages too.
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Resource-Policy "same-site" always;
+
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://images.unsplash.com https://images.pexels.com; connect-src 'self' https://paintworksautobody.com.au https://*.paintworksautobody.com.au; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" always;
+
+    # Hide nginx version
+    server_tokens off;
+
+    # Disable directory listing
+    autoindex off;
+
+    # Block access to dotfiles
+    location ~ /\. {
+        deny all;
+        return 404;
+    }
+
+    # Long-cache hashed assets
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    # SPA fallback — never cache the shell
+    location / {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Compression
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss image/svg+xml;
+}
+
+# API (Express) reverse proxy
+server {
+    listen 443 ssl http2;
+    server_name api.paintworksautobody.com.au;
+
+    ssl_certificate     /etc/letsencrypt/live/api.paintworksautobody.com.au/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api.paintworksautobody.com.au/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    server_tokens off;
+
+    # Forward real client IP so the rate limiter sees it.
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+}

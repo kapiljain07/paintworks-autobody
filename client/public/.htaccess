@@ -1,0 +1,86 @@
+# =============================================================================
+# Paintworks Autobody — Apache config for Hostinger shared hosting
+# Place this file at the root of public_html/
+# =============================================================================
+
+# --- Force HTTPS -------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- SPA routing fallback (React Router) -------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# --- Security headers --------------------------------------------------------
+<IfModule mod_headers.c>
+  # HSTS — force HTTPS for 2 years incl. subdomains. Only enable after you've
+  # verified HTTPS works on every subdomain you control.
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+  # MIME sniffing off — blocks browsers from "guessing" content type.
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Disallow embedding the site in iframes (clickjacking).
+  Header always set X-Frame-Options "DENY"
+
+  # Don't leak full referrers to other origins.
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Restrict powerful browser features we don't use.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
+  # Cross-origin isolation — pair with COOP for stronger isolation if needed.
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-site"
+
+  # Content Security Policy — keep this in sync with the meta tag in index.html.
+  # Header lets us use `frame-ancestors` (meta does not).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://images.unsplash.com https://images.pexels.com; connect-src 'self' https://paintworksautobody.com.au https://*.paintworksautobody.com.au; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+
+  # Strip the Apache version banner.
+  Header unset X-Powered-By
+  Header unset Server
+</IfModule>
+
+# --- Disable directory listing ----------------------------------------------
+Options -Indexes
+
+# --- Hide dotfiles (e.g. .git, .env) -----------------------------------------
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\..*$
+
+# --- Compression -------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/xml text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml image/svg+xml
+</IfModule>
+
+# --- Cache static assets aggressively, never cache index.html ----------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+
+  # Never cache the entry HTML so deploys take effect immediately.
+  <FilesMatch "index\.html$">
+    ExpiresByType text/html "access plus 0 seconds"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>

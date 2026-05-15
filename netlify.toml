@@ -1,0 +1,17 @@
+# Netlify — Paintworks Autobody frontend (free tier)
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+# React Router — every path serves index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Set in Netlify UI → Site configuration → Environment variables:
+#   VITE_API_URL = https://YOUR-SERVICE.onrender.com/api
+# (Required for the booking form. Rebuild after changing.)

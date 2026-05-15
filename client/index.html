@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!--
+      Content Security Policy (defence in depth).
+      The host (Hostinger / Netlify / Vercel / Nginx) should serve a
+      Content-Security-Policy header — that takes precedence and supports
+      `frame-ancestors`, which the meta tag does not. This meta tag is a
+      backup for static hosts where headers can't be configured.
+
+      `'unsafe-inline'` is required for `style-src` because Vite injects
+      <style> tags at runtime. We do NOT allow inline scripts.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com data:;
+        img-src 'self' data: https://images.unsplash.com https://images.pexels.com;
+        connect-src 'self' https://*.onrender.com https://paintworksautobody.com.au https://*.paintworksautobody.com.au;
+        frame-src https://www.google.com https://maps.google.com;
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+        upgrade-insecure-requests;
+      "
+    />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- Primary SEO -->
+    <title>Paintworks Autobody Shop | Auto Body Repair Melbourne — Moorabbin & Truganina</title>
+    <meta
+      name="description"
+      content="Paintworks Autobody Shop — Melbourne's trusted panel beaters & spray painters in Moorabbin and Truganina. Insurance-approved, genuine parts, low excess, free towing. Book online today."
+    />
+    <meta
+      name="keywords"
+      content="Auto Body Shop Melbourne, Car Repair Moorabbin, Panel Beater Truganina, smash repairs Melbourne, spray painting Melbourne, insurance car repair, free towing Melbourne"
+    />
+    <meta name="author" content="Paintworks Autobody Shop" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://paintworksautobody.com.au/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paintworks Autobody Shop" />
+    <meta property="og:title" content="Paintworks Autobody Shop | Auto Body Repair Melbourne" />
+    <meta
+      property="og:description"
+      content="Melbourne's trusted panel beaters in Moorabbin & Truganina. Fast repairs, insurance approved, genuine parts."
+    />
+    <meta property="og:url" content="https://paintworksautobody.com.au/" />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?auto=format&fit=crop&w=1200&q=80"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Paintworks Autobody Shop | Auto Body Repair Melbourne" />
+    <meta
+      name="twitter:description"
+      content="Melbourne's trusted panel beaters in Moorabbin & Truganina."
+    />
+    <meta
+      name="twitter:image"
+      content="https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?auto=format&fit=crop&w=1200&q=80"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Image preconnect for performance -->
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+
+    <!-- Local Business JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoBodyShop",
+        "name": "Paintworks Autobody Shop",
+        "image": "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?auto=format&fit=crop&w=1200&q=80",
+        "@id": "https://paintworksautobody.com.au/",
+        "url": "https://paintworksautobody.com.au/",
+        "telephone": "(03)9554-5555",
+        "priceRange": "$$",
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "Moorabbin",
+            "addressLocality": "Moorabbin",
+            "addressRegion": "VIC",
+            "postalCode": "3189",
+            "addressCountry": "AU"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "Truganina",
+            "addressLocality": "Truganina",
+            "addressRegion": "VIC",
+            "postalCode": "3029",
+            "addressCountry": "AU"
+          }
+        ],
+        "areaServed": [
+          { "@type": "City", "name": "Melbourne" },
+          { "@type": "City", "name": "Moorabbin" },
+          { "@type": "City", "name": "Truganina" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "14:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/paintworksautobody",
+          "https://www.instagram.com/paintworksautobody"
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "187"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>You need to enable JavaScript to use the Paintworks Autobody booking site.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
